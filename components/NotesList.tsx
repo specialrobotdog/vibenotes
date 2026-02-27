@@ -33,9 +33,12 @@ export default function NotesList({
 
   async function handleNewNote() {
     const supabase = createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) return
+
     const { data, error } = await supabase
       .from("notes")
-      .insert({ title: "", content: "" })
+      .insert({ title: "", content: "", user_id: user.id })
       .select()
       .single()
 
